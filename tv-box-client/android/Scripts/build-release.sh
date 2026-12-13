@@ -10,12 +10,24 @@ SOURCE_APK="$ROOT/app/build/outputs/apk/java/release/TVBox_release-java.apk"
 OUTPUT_DIR="$ROOT/../../tv-box-server/mac/dist/releases"
 OUTPUT_APK="$OUTPUT_DIR/TVBox-Android-java-armv7-arm64-v$VERSION.apk"
 
-for name in TVBOX_RELEASE_STORE_FILE TVBOX_RELEASE_STORE_PASSWORD TVBOX_RELEASE_KEY_ALIAS TVBOX_RELEASE_KEY_PASSWORD; do
-  if [[ -z "${!name:-}" ]]; then
-    echo "Required environment variable is missing: $name" >&2
-    exit 2
-  fi
-done
+if [[ -z "${TVBOX_RELEASE_STORE_FILE:-}" ]]; then
+  echo "Set TVBOX_RELEASE_STORE_FILE to the absolute path of the local keystore." >&2
+  exit 2
+fi
+if [[ -z "${TVBOX_RELEASE_KEY_ALIAS:-}" ]]; then
+  echo "Set TVBOX_RELEASE_KEY_ALIAS to the keystore alias." >&2
+  exit 2
+fi
+if [[ -z "${TVBOX_RELEASE_STORE_PASSWORD:-}" ]]; then
+  read -r -s -p "Keystore password: " TVBOX_RELEASE_STORE_PASSWORD
+  echo
+  export TVBOX_RELEASE_STORE_PASSWORD
+fi
+if [[ -z "${TVBOX_RELEASE_KEY_PASSWORD:-}" ]]; then
+  read -r -s -p "Key password: " TVBOX_RELEASE_KEY_PASSWORD
+  echo
+  export TVBOX_RELEASE_KEY_PASSWORD
+fi
 if [[ -z "$SDK_ROOT" || ! -x "$APK_SIGNER" ]]; then
   echo "Set ANDROID_HOME/ANDROID_SDK_ROOT and ANDROID_BUILD_TOOLS_VERSION." >&2
   exit 2
