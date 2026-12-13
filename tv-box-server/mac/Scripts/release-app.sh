@@ -6,12 +6,22 @@ APP="$ROOT/dist/TVBoxServer.app"
 VERSION="1.0.0"
 OUTPUT_DIR="$ROOT/dist/releases"
 ZIP="$OUTPUT_DIR/TVBoxServer-macOS-arm64-$VERSION.zip"
+CONFIG_FILE="${TVBOX_RELEASE_CONFIG:-$HOME/.config/tvbox/release.env}"
 
-if [[ -z "${TVBOX_DEVELOPER_IDENTITY:-}" ]]; then
+if [[ ! -f "$CONFIG_FILE" ]]; then
+  echo "Release config not found: $CONFIG_FILE" >&2
+  exit 2
+fi
+set -a
+# This is a user-owned shell config file protected by mode 600.
+. "$CONFIG_FILE"
+set +a
+
+if [[ -z "${TVBOX_DEVELOPER_IDENTITY:-}" || "$TVBOX_DEVELOPER_IDENTITY" == REPLACE_* ]]; then
   echo "Set TVBOX_DEVELOPER_IDENTITY to a Developer ID Application identity." >&2
   exit 2
 fi
-if [[ -z "${TVBOX_NOTARY_PROFILE:-}" ]]; then
+if [[ -z "${TVBOX_NOTARY_PROFILE:-}" || "$TVBOX_NOTARY_PROFILE" == REPLACE_* ]]; then
   echo "Set TVBOX_NOTARY_PROFILE to a notarytool Keychain profile." >&2
   exit 2
 fi
