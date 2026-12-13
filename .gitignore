@@ -1,0 +1,22 @@
+# macOS / Xcode / SwiftPM
+.DS_Store
+.build/
+.swiftpm/
+DerivedData/
+*.xcuserstate
+*.app/
+*.dmg
+
+# Android / Gradle local outputs and machine-specific settings
+.gradle/
+**/build/
+local.properties
+**/local.properties
+*.apk
+*.aab
+*.jks
+*.keystore
+
+# Local archives and logs
+*.zip
+*.log

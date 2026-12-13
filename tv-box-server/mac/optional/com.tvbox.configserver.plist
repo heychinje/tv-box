@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  TVBox 配置镜像服务 —— 登录自启 + 进程挂掉自动拉起
+
+  安装：
+    cp com.tvbox.configserver.plist ~/Library/LaunchAgents/
+    launchctl unload ~/Library/LaunchAgents/com.tvbox.configserver.plist 2>/dev/null
+    launchctl load  ~/Library/LaunchAgents/com.tvbox.configserver.plist
+
+  查看状态 / 日志：
+    launchctl list | grep tvbox
+    tail -f /tmp/tvbox-server.log
+
+  卸载：
+    launchctl unload ~/Library/LaunchAgents/com.tvbox.configserver.plist
+    rm ~/Library/LaunchAgents/com.tvbox.configserver.plist
+
+  ⚠️ 注意
+  1. Desktop 是 macOS 的受保护目录（TCC）。用 launchd 拉起放在桌面的脚本
+     可能被系统拦截。遇到"plist 里显示在跑但端口没监听"，把整个
+     tvbox-server 目录移到 ~/tvbox-server 或 ~/Library/Application Support/
+     下再改下面的路径；或者给 /bin/bash 授予"完全磁盘访问权限"。
+  2. KeepAlive 为 true 时，如果端口被别的进程占着，服务会退出重启死循环。
+     正常情况不会有，出现时先 ./stop-server.sh 清理端口。
+-->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.tvbox.configserver</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/bin/bash</string>
+        <string>/Users/jason/Desktop/tvbox-server/tv-box/tv-box-server/mac/start-server.sh</string>
+        <string>8000</string>
+    </array>
+
+    <key>WorkingDirectory</key>
+    <string>/Users/jason/Desktop/tvbox-server/tv-box/tv-box-server/mac</string>
+
+    <key>RunAtLoad</key>
+    <true/>
+
+    <key>KeepAlive</key>
+    <true/>
+
+    <key>ThrottleInterval</key>
+    <integer>30</integer>
+
+    <key>StandardOutPath</key>
+    <string>/tmp/tvbox-server.log</string>
+
+    <key>StandardErrorPath</key>
+    <string>/tmp/tvbox-server.log</string>
+</dict>
+</plist>
