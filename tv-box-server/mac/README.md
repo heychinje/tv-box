@@ -1,5 +1,7 @@
 # TVBoxServer for macOS
 
+Version: **1.0.0**.
+
 This directory contains the native SwiftUI menu-bar app and its server resources. The app serves TVBox configuration files to Android TVs on the local network and advertises the service through Bonjour.
 
 ## Native app

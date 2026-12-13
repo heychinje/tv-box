@@ -2,6 +2,11 @@
 
 TVBoxServer (macOS) and TVBoxOS client (Android TV), organized as one repository.
 
+## Current versions
+
+- macOS server: **1.0.0** (`server-v1.0.0`)
+- Android TV client: **1.0.0** (`client-v1.0.0`)
+
 ## Project layout
 
 - [`tv-box-server/mac`](tv-box-server/mac/README.md): native macOS app, bundled default resources, legacy HTTP scripts, and server data.

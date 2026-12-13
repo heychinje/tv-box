@@ -1,6 +1,8 @@
 <<<<<<<<<<<<<<json接口示例>>>>>>>>>>>>>
 # TVBox
 
+Version: **1.0.0** (`versionCode` 1).
+
 ## Local project notes
 
 This is the Android TV client project. Local changes add Bonjour discovery for the Mac TVBoxServer, a startup status screen and optional countdown, manual LAN scanning, confirmation and validation before switching to a discovered configuration, rollback to the prior address, and configuration load timestamps. The original upstream Git metadata was removed when this project was archived into the parent `tv-box` repository.
