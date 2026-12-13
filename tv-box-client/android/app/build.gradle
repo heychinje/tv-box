@@ -1,5 +1,14 @@
 apply plugin: 'com.android.application'
 
+// Release credentials are supplied only through the local process environment.
+// Never add keystore passwords or signing keys to this repository.
+def releaseStoreFile = System.getenv('TVBOX_RELEASE_STORE_FILE')
+def releaseStorePassword = System.getenv('TVBOX_RELEASE_STORE_PASSWORD')
+def releaseKeyAlias = System.getenv('TVBOX_RELEASE_KEY_ALIAS')
+def releaseKeyPassword = System.getenv('TVBOX_RELEASE_KEY_PASSWORD')
+def hasReleaseSigning = [releaseStoreFile, releaseStorePassword, releaseKeyAlias, releaseKeyPassword]
+        .every { it != null && !it.trim().isEmpty() }
+
 android {
     compileSdkVersion 33
 
@@ -102,6 +111,16 @@ android {
         }
         release {
             minifyEnabled true
+            if (hasReleaseSigning) {
+                signingConfig signingConfigs.create('tvboxRelease') {
+                    storeFile file(releaseStoreFile)
+                    storePassword releaseStorePassword
+                    keyAlias releaseKeyAlias
+                    keyPassword releaseKeyPassword
+                    v1SigningEnabled true
+                    v2SigningEnabled true
+                }
+            }
         }
     }
 

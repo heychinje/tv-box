@@ -12,6 +12,7 @@ TVBoxServer (macOS) and TVBoxOS client (Android TV), organized as one repository
 - [`tv-box-server/mac`](tv-box-server/mac/README.md): native macOS app, bundled default resources, legacy HTTP scripts, and server data.
 - [`tv-box-client/android`](tv-box-client/android/README.md): Android TVBoxOS source and local discovery/configuration changes.
 - [`doc`](doc/README.md): build, deployment, live-source notes, and the archived original source ZIP.
+- [`正式发布签名配置.md`](doc/正式发布签名配置.md): local signing and notarization setup for release builds.
 
 ## Build
 
